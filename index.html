@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SE's Energize Private Market for GSK — UrbanChain</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --uc:#00b5ad;--ucd:#008f88;--ucdd:#006d6a;--ucl:#e0f7f6;--ucm:#b2e8e6;
+  --or:#e8a020;--bl:#2b7fd4;--rd:#e8473f;--gr:#888;
+  --bg:#f4fafa;--card:#fff;--text:#1a2e2d;--muted:#4a6865;--border:#c8e8e7
+}
+body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--text);font-size:13px;min-height:100vh}
+.logobar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logos{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo-block{display:flex;align-items:center;gap:8px}
+.logo-sub{font-size:9px;color:var(--muted);font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.sep{width:1px;height:32px;background:var(--border)}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--ucdd);background:var(--ucl);padding:3px 10px;border-radius:20px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--uc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hdr{background:var(--uc);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.hdr-title{font-size:13px;font-weight:700;color:#fff}
+.hdr-sub{font-size:10px;color:rgba(255,255,255,.75);font-weight:500;margin-top:2px}
+.badge{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.tabs{background:var(--ucdd);display:flex;overflow-x:auto;padding:0 20px;gap:2px}
+.tab{padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;color:rgba(255,255,255,.55);white-space:nowrap;letter-spacing:.3px;font-family:'Raleway',sans-serif}
+.tab.active{color:#fff;border-bottom-color:#fff}
+.tab:hover:not(.active){color:rgba(255,255,255,.85)}
+.pg{display:none;padding:16px 20px}
+.pg.active{display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.mc{background:var(--ucl);border:1px solid var(--ucm);border-radius:10px;padding:11px 13px}
+.mc-label{font-size:10px;font-weight:700;color:var(--ucdd);margin-bottom:5px;letter-spacing:.4px;text-transform:uppercase}
+.mc-val{font-size:22px;font-weight:700;color:var(--ucdd);line-height:1.1}
+.mc-sub{font-size:10px;color:var(--muted);margin-top:3px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card-title{font-size:11px;font-weight:700;color:var(--ucdd);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.card-sub{font-size:10px;color:var(--muted);margin-bottom:10px;font-weight:500;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:11px;color:var(--muted);font-weight:500}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.site-table{width:100%;border-collapse:collapse;font-size:11px}
+.site-table th{text-align:left;padding:6px 8px;font-weight:700;color:var(--muted);border-bottom:2px solid var(--ucm);font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.site-table td{padding:6px 8px;border-bottom:1px solid var(--ucl);color:var(--text);font-weight:500}
+.site-table tr:last-child td{border-bottom:none}
+.site-table tr:hover td{background:var(--ucl)}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700}
+.p-solar{background:#fff3e0;color:#8a6200}.p-wind{background:#e3f0ff;color:#0c447c}.p-chp{background:#fde8e8;color:#791f1f}
+.p-conf{background:var(--ucl);color:var(--ucdd)}.p-est{background:#fff8e1;color:#8a6200}.p-en{background:var(--ucl);color:var(--ucdd)}
+.p-ppa{background:#e8f5e9;color:#2e6e35}.p-log{background:#e3f0ff;color:#0c447c}.p-pkg{background:#fff3e0;color:#8a6200}
+.p-cold{background:#fde8e8;color:#791f1f}.p-other{background:#f3e8ff;color:#6a1fbf}
+.toggle-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tog{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid var(--border);cursor:pointer;background:#fff;color:var(--muted);font-family:'Raleway',sans-serif;transition:.15s}
+.tog.on{background:var(--uc);color:#fff;border-color:var(--uc)}
+.price-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.price-label{font-size:11px;font-weight:700;color:var(--muted);flex:1}
+.pinput{width:78px;padding:6px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-weight:700;color:var(--ucdd);text-align:right;background:#fff;-moz-appearance:textfield;font-family:'Raleway',sans-serif}
+.pinput::-webkit-inner-spin-button,.pinput::-webkit-outer-spin-button{-webkit-appearance:none}
+.pinput:focus{outline:none;border-color:var(--uc);box-shadow:0 0 0 3px rgba(0,181,173,.15)}
+.punit{font-size:11px;font-weight:700;color:var(--muted);min-width:20px}
+.phdr{font-size:10px;font-weight:700;color:var(--ucdd);text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;background:var(--ucl);border:1px solid var(--ucm);border-radius:6px;margin:10px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.ncc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.ncc-item{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--bg);border-radius:6px;border:1px solid var(--border)}
+.ncc-item.exempt{border:1.5px dashed #a5d6a7;background:#f1faf2}
+.ncc-name{font-size:11px;font-weight:700;color:var(--text)}
+.ncc-desc{font-size:9px;font-weight:500;color:var(--muted);display:block}
+.ninput{width:60px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-weight:700;color:var(--ucdd);text-align:right;background:#fff;-moz-appearance:textfield;font-family:'Raleway',sans-serif}
+.ninput::-webkit-inner-spin-button,.ninput::-webkit-outer-spin-button{-webkit-appearance:none}
+.ninput:focus{outline:none;border-color:var(--uc)}
+.nunit{font-size:10px;color:var(--muted);font-weight:600}
+.smc{background:var(--ucl);border:1px solid var(--ucm);border-radius:10px;padding:8px 10px}
+.smc .mc-val{font-size:17px}
+.note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.6;padding:8px 10px;background:var(--ucl);border-left:3px solid var(--uc);border-radius:0 6px 6px 0;font-weight:500}
+.sites-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.add-btn{padding:8px 16px;background:var(--uc);color:#fff;border:none;border-radius:8px;font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.footer{text-align:center;font-size:10px;color:var(--muted);padding:12px 20px;border-top:1px solid var(--border);line-height:1.7;font-weight:500;margin-top:8px}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,30,29,.5);z-index:200;align-items:center;justify-content:center}
+.mbox{background:#fff;border-radius:14px;padding:22px;width:420px;max-width:95vw;border:1px solid var(--border)}
+.mtitle{font-size:13px;font-weight:700;color:var(--ucdd);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
+.mclose{background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted)}
+.type-btns{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.type-btn{flex:1;padding:8px;font-size:11px;font-weight:700;font-family:'Raleway',sans-serif;border:none;cursor:pointer;background:#fff;color:var(--muted)}
+.type-btn.on{background:var(--uc);color:#fff}
+.mfield{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.mfield label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.mfield input,.mfield select{padding:8px 10px;border:1px solid var(--border);border-radius:7px;font-family:'Raleway',sans-serif;font-size:12px;font-weight:600;color:var(--text);width:100%}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.merr{display:none;color:#b82020;font-size:11px;font-weight:700;padding:6px 10px;background:#fde8e8;border-radius:6px;margin-bottom:8px}
+.madd-btn{width:100%;padding:10px;background:var(--uc);color:#fff;border:none;border-radius:8px;font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.opp-section{margin-bottom:20px}
+.opp-h{font-size:12px;font-weight:700;color:var(--ucdd);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--ucm)}
+.opp-grid{display:grid;gap:12px}
+.opp-2{grid-template-columns:1fr 1fr}
+.opp-4{grid-template-columns:repeat(4,1fr)}
+.opp-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.opp-stat{background:var(--ucl);border:1px solid var(--ucm);border-radius:10px;padding:12px;text-align:center}
+.opp-stat-val{font-size:24px;font-weight:700;color:var(--ucdd);line-height:1.1}
+.opp-stat-label{font-size:10px;font-weight:700;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.4px}
+.opp-stat-red .opp-stat-val{color:#a32d2d}
+.opp-stat-amber .opp-stat-val{color:#854f0b}
+.opp-body{font-size:12px;font-weight:500;color:var(--text);line-height:1.75}
+.opp-body strong{font-weight:700;color:var(--ucdd)}
+.opp-body .red{color:#b82020;font-weight:700}
+.gap-list,.tick-list{list-style:none;padding:0;margin:8px 0}
+.gap-list li,.tick-list li{font-size:12px;font-weight:500;color:var(--text);padding:5px 0 5px 22px;border-bottom:1px solid var(--ucl);position:relative;line-height:1.5}
+.gap-list li:before{content:"✕";position:absolute;left:0;color:#e8473f;font-weight:700;font-size:11px;top:6px}
+.tick-list li:before{content:"✓";position:absolute;left:0;color:var(--uc);font-weight:700;font-size:11px;top:6px}
+.gen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.gen-card{border-radius:10px;padding:10px;text-align:center}
+.gen-solar{background:#fff3e0;border:1px solid #e8a020}.gen-wind{background:#e3f0ff;border:1px solid #2b7fd4}
+.gen-bc{background:#e8f5e9;border:1px solid #2e6e35}.gen-chp{background:#fde8e8;border:1px solid #e8473f}
+.gen-name{font-size:11px;font-weight:700;margin-bottom:4px}
+.gen-solar .gen-name{color:#8a6200}.gen-wind .gen-name{color:#0c447c}.gen-bc .gen-name{color:#2e6e35}.gen-chp .gen-name{color:#791f1f}
+.gen-mw{font-size:16px;font-weight:700;color:var(--text)}.gen-gwh{font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}
+.pb-wrap{background:var(--ucl);border-radius:20px;height:14px;overflow:hidden;margin:8px 0 4px}
+.pb-fill{height:100%;border-radius:20px;background:var(--uc);display:flex;align-items:center;padding-left:8px}
+.pb-label{font-size:10px;font-weight:700;color:#fff}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.value-card{border-radius:10px;padding:12px;text-align:center}
+.vc-teal{background:var(--ucl);border:1px solid var(--uc)}.vc-green{background:#e8f5e9;border:1px solid #2e6e35}
+.vc-blue{background:#e3f0ff;border:1px solid #2b7fd4}.vc-amber{background:#fff3e0;border:1px solid #e8a020}
+.value-amount{font-size:18px;font-weight:700;color:var(--ucdd);line-height:1.1}
+.vc-green .value-amount{color:#2e6e35}.vc-blue .value-amount{color:#0c447c}.vc-amber .value-amount{color:#854f0b}
+.value-label{font-size:10px;font-weight:700;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.3px}
+.value-sub{font-size:9px;font-weight:500;color:var(--muted);margin-top:3px}
+.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.net-card{border-radius:10px;padding:12px}
+.nt-teal{background:var(--ucl);border:1px solid var(--uc)}.nt-green{background:#e8f5e9;border:1px solid #2e6e35}.nt-blue{background:#e3f0ff;border:1px solid #2b7fd4}
+.net-gwh{font-size:22px;font-weight:700;color:var(--ucdd)}.nt-green .net-gwh{color:#2e6e35}.nt-blue .net-gwh{color:#0c447c}
+.net-name{font-size:11px;font-weight:700;color:var(--text);margin-top:2px}.net-sub{font-size:10px;font-weight:500;color:var(--muted);margin-top:2px}
+.tagline{text-align:center;padding:16px 20px;background:var(--ucdd);border-radius:12px;margin-top:4px}
+.tagline-text{font-size:14px;font-weight:700;color:#fff;letter-spacing:.3px}
+.tagline-sub{font-size:11px;font-weight:500;color:rgba(255,255,255,0.75);margin-top:4px}
+.benefit-card{border-radius:12px;padding:14px 16px;border:1px solid}
+.ben-se{background:#f1fff4;border-color:#3DCD58}.ben-uc{background:var(--ucl);border-color:var(--uc)}
+.benefit-title{font-size:12px;font-weight:700;margin-bottom:8px}
+.ben-se .benefit-title{color:#2e6e35}.ben-uc .benefit-title{color:var(--ucdd)}
+.route-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.route-card{border-radius:10px;padding:12px;border:1.5px dashed}
+.route-a{background:var(--ucl);border-color:var(--uc)}.route-b{background:#e8f5e9;border-color:#2e6e35}
+.route-title{font-size:11px;font-weight:700;margin-bottom:6px}
+.route-a .route-title{color:var(--ucdd)}.route-b .route-title{color:#2e6e35}
+.ucorig{font-size:10px;font-weight:500;color:var(--ucdd);background:var(--ucl);border-left:3px solid var(--uc);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:10px;line-height:1.6}
+@media(max-width:700px){.metrics,.opp-4,.value-grid,.gen-grid,.net-grid{grid-template-columns:repeat(2,1fr)}.opp-2,.grid2,.grid3,.route-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="logobar">
+  <div class="logos">
+    <div class="logo-block">
+      <svg width="30" height="30" viewBox="0 0 100 100"><rect width="100" height="100" rx="12" fill="#00b5ad"/><g fill="#fff"><path d="M35 28C21 28 13 37 13 50s8 19 22 19h10V61H35c-9 0-13-5-13-11s4-11 13-11h10V28z"/><path d="M65 28c14 0 22 9 22 22s-8 19-22 19H55V61h10c9 0 13-5 13-11s-4-11-13-11H55V28z"/><rect x="43" y="42" width="14" height="16" rx="4"/></g></svg>
+      <div><div style="font-size:16px;font-weight:700;color:#00b5ad;letter-spacing:-0.5px">Urban<span style="font-weight:400">Chain</span></div><div class="logo-sub">Private Market Platform</div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="logo-block">
+      <svg width="34" height="34" viewBox="0 0 100 100"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F9A03F"/><stop offset="100%" stop-color="#F36633"/></linearGradient></defs><rect width="100" height="100" rx="18" fill="url(#gg)"/><path d="M14 50a22 22 0 1 1 22 22H28V60h8v4a10 10 0 1 0-10-14z" fill="#fff"/><path d="M42 34h16c3 0 6 2 6 6s-2 5-5 6l4 1c3 1 5 3 5 7s-3 6-6 6H42V52h14c1 0 2-.5 2-2s-1-2-2-2H42V38h13c1 0 2-.5 2-2s-1-2-2-2H42z" fill="#fff"/><path d="M72 34h7v13l10-13h8L86 50l11 16h-8L80 52l-1 1v13h-7z" fill="#fff"/></svg>
+      <div><div style="font-size:16px;font-weight:700;color:#F36633;letter-spacing:1px">GSK</div><div class="logo-sub">GlaxoSmithKline</div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="logo-block">
+      <svg width="32" height="32" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#3DCD58"/><circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="6"/><path d="M38 36c0-4 3-6 7-6h10c4 0 7 2 7 6s-3 6-7 6H45c-4 0-7 2-7 8s3 8 7 8h10c4 0 7 2 7 6s-3 6-7 6H45c-4 0-7-2-7-6" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+      <div><div style="font-size:13px;font-weight:700;color:#3DCD58">Schneider Electric</div><div class="logo-sub">Energize Programme</div></div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <span style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">SE's Energize Private Market</span>
+    <div class="live-badge"><div class="dot"></div>Live</div>
+  </div>
+</div>
+
+<div class="hdr">
+  <div><div class="hdr-title">GSK UK Manufacturing &amp; Supply Chain — Renewable Sleeving</div><div class="hdr-sub">Contract Start April 2026 · 1 Year Tenor · Powered by UrbanChain eChain Platform</div></div>
+  <div style="display:flex;gap:6px"><div class="badge">GSK</div><div class="badge">Energize</div></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab(0)">The Opportunity</div>
+  <div class="tab" onclick="showTab(1)">Overview</div>
+  <div class="tab" onclick="showTab(2)">⚙ Scenario</div>
+  <div class="tab" onclick="showTab(3)">Sites</div>
+</div>
+
+<!-- TAB 0 -->
+<div class="pg active" id="pg0">
+  <div style="background:var(--ucdd);border-radius:12px;padding:18px 22px;margin-bottom:16px">
+    <div style="font-size:10px;font-weight:700;color:#00b5ad;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">A proposal to Schneider Electric</div>
+    <div style="font-size:18px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:8px">Become the UK's leading private market infrastructure for supply chain renewables — using Energize as a case study</div>
+    <div style="font-size:12px;font-weight:500;color:rgba(255,255,255,0.8);line-height:1.7">Energize built the advisory framework. UrbanChain builds the physical delivery layer. Together we close the gap between renewable procurement strategy and actual renewable supply — creating prosumer private markets that give supply chain partners direct access to renewable power, protection from wholesale volatility, and real Scope 3 impact.</div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff">UK private market infrastructure</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff">Scope 3 delivery</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff">Prosumer model</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff">P442 · NCC exempt</span>
+      <span style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff">Wholesale price protection</span>
+    </div>
+  </div>
+  <div class="opp-section">
+    <div class="opp-h">The problem with the current approach</div>
+    <div class="opp-grid opp-2">
+      <div class="opp-card">
+        <p class="opp-body" style="margin-bottom:10px">The Energize programme has educated 750+ suppliers and mobilised 24 pharma sponsors. But <strong>not all supply chain organisations can do VPPAs</strong> — and even those that can face a fundamental gap in the UK.</p>
+        <ul class="gap-list">
+          <li>VPPAs don't physically route kWh to the consuming site</li>
+          <li>They don't exempt non-commodity charges (~13.5p/kWh)</li>
+          <li>They don't match generation to demand at half-hourly granularity</li>
+          <li>Smaller suppliers lack the credit, scale or expertise to contract independently</li>
+          <li>Wholesale volatility passes straight through to supply chain costs</li>
+        </ul>
+      </div>
+      <div class="opp-card">
+        <p class="opp-body" style="margin-bottom:8px">GSK targets <strong>80% Scope 3 reduction by 2030</strong>. All 24 Energize sponsors face the same pressure.</p>
+        <div class="pb-wrap" style="margin-top:12px"><div class="pb-fill" style="width:9%"><span class="pb-label">9%</span></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:12px"><span>9% achieved</span><span>80% target by 2030</span></div>
+        <div class="opp-grid opp-4" style="gap:8px">
+          <div class="opp-stat"><div class="opp-stat-val">80%</div><div class="opp-stat-label">Target</div></div>
+          <div class="opp-stat opp-stat-red"><div class="opp-stat-val">9%</div><div class="opp-stat-label">Achieved</div></div>
+          <div class="opp-stat opp-stat-amber"><div class="opp-stat-val">71pts</div><div class="opp-stat-label">To close</div></div>
+          <div class="opp-stat opp-stat-red"><div class="opp-stat-val">4 yrs</div><div class="opp-stat-label">Remaining</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="opp-section">
+    <div class="opp-h">The solution — prosumer private markets</div>
+    <div class="opp-grid opp-2">
+      <div class="opp-card">
+        <p class="opp-body">We believe the answer is <strong>private markets</strong> — connecting generators directly to supply chain consumers via a licensed sleeving arrangement. We have already built private markets at scale. <strong>Evtec Aluminium</strong> is a live example.</p>
+        <ul class="tick-list" style="margin-top:8px">
+          <li>Accessible to every supply chain partner regardless of size or credit</li>
+          <li>Shields participants from wholesale price volatility</li>
+          <li>Physical kWh routing — not a certificate on a spreadsheet</li>
+          <li>Half-hourly matched, fully auditable, Ofgem-compliant</li>
+          <li>NCC exemption via P442 passes real savings to both parties</li>
+        </ul>
+      </div>
+      <div class="opp-card">
+        <p class="opp-body" style="margin-bottom:10px">This is what we can do with <strong>Energize in the UK</strong>. GSK is the case study.</p>
+        <div class="route-grid">
+          <div class="route-card route-a"><div class="route-title">Route A — build on operational assets</div><p class="opp-body" style="font-size:11px">Schneider helps clients build renewable generation on their sites. UrbanChain routes it to supply chain partners.</p></div>
+          <div class="route-card route-b"><div class="route-title">Route B — UrbanChain procures generators</div><p class="opp-body" style="font-size:11px">Where site generation isn't possible, UrbanChain sources independent renewable generators into the Schneider private market.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="opp-section">
+    <div class="opp-h">What this means for Schneider</div>
+    <div class="opp-grid opp-2">
+      <div class="benefit-card ben-se">
+        <div class="benefit-title">Schneider / Energize gains</div>
+        <ul class="tick-list">
+          <li><strong style="color:#2e6e35">Alternative methods</strong> — offer physical delivery routes alongside VPPAs</li>
+          <li><strong style="color:#2e6e35">Stable market conditions</strong> — private market pricing insulated from wholesale swings</li>
+          <li><strong style="color:#2e6e35">P442 revenue share</strong> — a percentage of NCC exemption flows to Schneider on each deal</li>
+          <li><strong style="color:#2e6e35">UK market leadership</strong> — end-to-end physical + advisory SC renewable solutions</li>
+        </ul>
+      </div>
+      <div class="benefit-card ben-uc">
+        <div class="benefit-title">UrbanChain delivers</div>
+        <ul class="tick-list">
+          <li>Ofgem licensed supplier — full regulated supply chain</li>
+          <li>ESNA registered under P442 — originated the regulation</li>
+          <li>Half-hourly matching and settlement — physical, auditable kWh routing</li>
+          <li>NCC exemption ~2.6p/kWh — real bill savings, not accounting entries</li>
+          <li>White-label platform — Schneider-branded private market dashboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="opp-section">
+    <div class="opp-h">The case study — GSK &amp; Energize UK portfolio</div>
+    <div class="opp-card" style="margin-bottom:10px">
+      <p class="opp-body">GSK already has <strong>71.2 GWh of renewable generation</strong> on UK sites — but it only reaches <span class="red">13.5%</span> of its 529 GWh supply chain portfolio. The generation exists. The infrastructure to route it efficiently does not.</p>
+    </div>
+    <div class="gen-grid">
+      <div class="gen-card gen-solar"><div class="gen-name">Irvine Solar</div><div class="gen-mw">20 MWp</div><div class="gen-gwh">18.0 GWh/yr confirmed</div></div>
+      <div class="gen-card gen-wind"><div class="gen-name">Irvine Wind</div><div class="gen-mw">8 MW</div><div class="gen-gwh">27.0 GWh/yr confirmed</div></div>
+      <div class="gen-card gen-bc"><div class="gen-name">Barnard Castle</div><div class="gen-mw">16 MWp</div><div class="gen-gwh">15.0 GWh/yr planned</div></div>
+      <div class="gen-card gen-chp"><div class="gen-name">CHP (Ware + Montrose)</div><div class="gen-mw">~7 MW</div><div class="gen-gwh">11.2 GWh/yr</div></div>
+    </div>
+    <div class="net-grid">
+      <div class="net-card nt-teal"><div class="net-gwh">307 GWh</div><div class="net-name">GSK UK sites</div><div class="net-sub">8 manufacturing &amp; R&amp;D facilities</div></div>
+      <div class="net-card nt-green"><div class="net-gwh">133 GWh</div><div class="net-name">Energize CDMOs</div><div class="net-sub">Thermo Fisher, Haleon, Lonza, Catalent &amp; others</div></div>
+      <div class="net-card nt-blue"><div class="net-gwh">89 GWh</div><div class="net-name">Service partners</div><div class="net-sub">K+N, Amcor, DHL, XPO, Gerresheimer, Smurfit WestRock</div></div>
+    </div>
+    <div class="value-grid">
+      <div class="value-card vc-teal"><div class="value-amount">£1.8M+</div><div class="value-label">P442 annual value</div><div class="value-sub">NCC exemption on sleeved volumes</div></div>
+      <div class="value-card vc-green"><div class="value-amount">£712k</div><div class="value-label">Generator premium</div><div class="value-sub">Above wholesale for GSK generators</div></div>
+      <div class="value-card vc-blue"><div class="value-amount">£985k</div><div class="value-label">Consumer saving</div><div class="value-sub">vs full grid supply for SC partners</div></div>
+      <div class="value-card vc-amber"><div class="value-amount">0.4p/kWh</div><div class="value-label">UC platform fee</div><div class="value-sub">£285k — payback &lt;1 month</div></div>
+    </div>
+    <div class="ucorig">UC originated P442 at Ofgem (BSC Issue 96, August 2021). Approved May 2024. Live February 2025. The only supplier that originated the regulation and operates the settlement mechanism.</div>
+  </div>
+  <div class="tagline">
+    <div class="tagline-text">Energize provides the why. UrbanChain provides the how.</div>
+    <div class="tagline-sub">Advisory framework + physical delivery infrastructure — the complete solution for supply chain decarbonisation in the UK</div>
+  </div>
+</div>
+
+<!-- TAB 1 -->
+<div class="pg" id="pg1">
+  <div class="metrics">
+    <div class="mc"><div class="mc-label">Total generation</div><div class="mc-val">71.2 GWh</div><div class="mc-sub">Irvine solar+wind + CHP</div></div>
+    <div class="mc"><div class="mc-label">Portfolio demand</div><div class="mc-val">375 GWh</div><div class="mc-sub">GSK sites + SC partners</div></div>
+    <div class="mc"><div class="mc-label">PM match rate</div><div class="mc-val">19.0%</div><div class="mc-sub">On-site gen vs portfolio</div></div>
+    <div class="mc"><div class="mc-label">CO₂ avoided</div><div class="mc-val">~16,000 t</div><div class="mc-sub">Irvine solar+wind p.a.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Private market flow — GSK generation → SC partners</div>
+    <div class="card-sub">GSK on-site renewable generation sleeved via UrbanChain eChain directly to logistics and packaging supply chain partners. HH matched · P442 NCC exempt.</div>
+    <svg width="100%" viewBox="0 0 680 620" style="display:block;margin-top:8px">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+      <text font-family="Raleway,sans-serif" font-size="10" font-weight="700" fill="#4a6865" x="82" y="14" text-anchor="middle" letter-spacing="1">GSK GENERATORS</text>
+      <text font-family="Raleway,sans-serif" font-size="10" font-weight="700" fill="#4a6865" x="598" y="14" text-anchor="middle" letter-spacing="1">SC PARTNERS</text>
+      <g transform="translate(18,22)"><circle cx="62" cy="13" r="8" fill="#e8a020"/><line x1="62" y1="1" x2="62" y2="0" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="62" y1="25" x2="62" y2="27" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="50" y1="13" x2="48" y2="13" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="74" y1="13" x2="76" y2="13" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="54" y1="5" x2="52" y2="3" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="70" y1="21" x2="72" y2="23" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="70" y1="5" x2="72" y2="3" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><line x1="54" y1="21" x2="52" y2="23" stroke="#e8a020" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="32" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="24" y="32" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="42" y="32" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="60" y="32" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="78" y="32" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="6" y="44" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="24" y="44" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="42" y="44" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="60" y="44" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="78" y="44" width="16" height="10" rx="2" fill="#1D9E75" stroke="#006d6a" stroke-width="0.8"/><rect x="2" y="56" width="96" height="3" rx="1.5" fill="#b2e8e6"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#006d6a" x="50" y="70" text-anchor="middle">Irvine Solar</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="50" y="81" text-anchor="middle">20 MW · 28.4 GWh/yr</text></g>
+      <g transform="translate(18,160)"><line x1="30" y1="65" x2="30" y2="26" stroke="#2b7fd4" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="24" r="3" fill="#2b7fd4"/><line x1="30" y1="21" x2="30" y2="8" stroke="#2b7fd4" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="21" x2="17" y2="32" stroke="#2b7fd4" stroke-width="2" stroke-linecap="round"/><line x1="30" y1="21" x2="43" y2="32" stroke="#2b7fd4" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="65" x2="65" y2="20" stroke="#2b7fd4" stroke-width="2.5" stroke-linecap="round"/><circle cx="65" cy="18" r="3" fill="#2b7fd4"/><line x1="65" y1="15" x2="65" y2="2" stroke="#2b7fd4" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="15" x2="52" y2="26" stroke="#2b7fd4" stroke-width="2" stroke-linecap="round"/><line x1="65" y1="15" x2="78" y2="26" stroke="#2b7fd4" stroke-width="2" stroke-linecap="round"/><rect x="2" y="65" width="96" height="3" rx="1.5" fill="#b5d4f4"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#0c447c" x="50" y="78" text-anchor="middle">Irvine Wind</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="50" y="89" text-anchor="middle">8 MW · 16.6 GWh/yr</text></g>
+      <g transform="translate(18,310)"><rect x="12" y="22" width="52" height="34" rx="3" fill="#fde8e8" stroke="#e8473f" stroke-width="1"/><rect x="56" y="8" width="10" height="32" rx="2" fill="#e8473f" opacity="0.7"/><circle cx="61" cy="5" r="4" fill="#bbb" opacity="0.6"/><rect x="18" y="30" width="10" height="8" rx="1" fill="#2b7fd4" opacity="0.7"/><rect x="32" y="30" width="10" height="8" rx="1" fill="#2b7fd4" opacity="0.7"/><rect x="46" y="30" width="10" height="8" rx="1" fill="#2b7fd4" opacity="0.7"/><rect x="2" y="56" width="96" height="3" rx="1.5" fill="#f5c4b3"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#791f1f" x="50" y="70" text-anchor="middle">Ware CHP</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="50" y="81" text-anchor="middle">~4 MW · 8.0 GWh/yr</text></g>
+      <g transform="translate(18,450)"><rect x="12" y="22" width="52" height="34" rx="3" fill="#fde8e8" stroke="#e8473f" stroke-width="1"/><rect x="56" y="8" width="10" height="32" rx="2" fill="#e8473f" opacity="0.7"/><circle cx="61" cy="5" r="4" fill="#bbb" opacity="0.6"/><rect x="18" y="30" width="10" height="8" rx="1" fill="#2b7fd4" opacity="0.7"/><rect x="32" y="30" width="10" height="8" rx="1" fill="#2b7fd4" opacity="0.7"/><rect x="46" y="30" width="10" height="8" rx="1" fill="#2b7fd4" opacity="0.7"/><rect x="2" y="56" width="96" height="3" rx="1.5" fill="#f5c4b3"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#791f1f" x="50" y="70" text-anchor="middle">Barnard Castle CHP</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="50" y="81" text-anchor="middle">~6 MW · 18.2 GWh/yr</text></g>
+      <g transform="translate(280,200)"><circle cx="60" cy="60" r="56" fill="#e0f7f6" stroke="#00b5ad" stroke-width="1.5"/><circle cx="60" cy="60" r="44" fill="#00b5ad"/><g fill="#fff"><path d="M44 54C39 54 35 57 35 62C35 67 39 70 44 70L51 70L51 65L44 65C42 65 40 64 40 62C40 60 42 59 44 59L51 59L51 54Z"/><path d="M76 54C81 54 85 57 85 62C85 67 81 70 76 70L69 70L69 65L76 65C78 65 80 64 80 62C80 60 78 59 76 59L69 59L69 54Z"/><rect x="51" y="57" width="18" height="10" rx="3"/></g><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#fff" x="60" y="89" text-anchor="middle">UrbanChain</text><text font-family="Raleway,sans-serif" font-size="8" font-weight="500" fill="#006d6a" x="60" y="108" text-anchor="middle">eChain · P442 · HH</text><text font-family="Raleway,sans-serif" font-size="8" font-weight="500" fill="#4a6865" x="60" y="120" text-anchor="middle">71.2 GWh sleeved</text></g>
+      <g transform="translate(516,22)"><rect x="2" y="14" width="78" height="38" rx="3" fill="#e3f0ff" stroke="#2b7fd4" stroke-width="1"/><polygon points="2,14 41,2 80,14" fill="#2b7fd4" opacity="0.22"/><rect x="8" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="28" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="50" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="0" y="52" width="84" height="3" rx="1.5" fill="#b5d4f4"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#0c447c" x="42" y="69" text-anchor="middle">Kuehne + Nagel</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="42" y="80" text-anchor="middle">Logistics · ~22 GWh</text></g>
+      <g transform="translate(516,116)"><rect x="8" y="12" width="66" height="40" rx="3" fill="#e8f5e9" stroke="#2e6e35" stroke-width="1"/><polygon points="8,12 41,0 74,12" fill="#2e6e35" opacity="0.28"/><rect x="28" y="34" width="14" height="18" rx="2" fill="#2e6e35" opacity="0.4"/><rect x="0" y="52" width="84" height="3" rx="1.5" fill="#a5d6a7"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#2e6e35" x="42" y="65" text-anchor="middle">Amcor</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="42" y="76" text-anchor="middle">Packaging · ~14 GWh</text></g>
+      <g transform="translate(516,210)"><rect x="2" y="14" width="78" height="38" rx="3" fill="#e3f0ff" stroke="#2b7fd4" stroke-width="1"/><polygon points="2,14 41,2 80,14" fill="#2b7fd4" opacity="0.22"/><rect x="8" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="28" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="50" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="0" y="52" width="84" height="3" rx="1.5" fill="#b5d4f4"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#0c447c" x="42" y="69" text-anchor="middle">DHL Supply Chain</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="42" y="80" text-anchor="middle">Logistics · ~18 GWh</text></g>
+      <g transform="translate(516,304)"><rect x="2" y="14" width="78" height="38" rx="3" fill="#e3f0ff" stroke="#2b7fd4" stroke-width="1"/><polygon points="2,14 41,2 80,14" fill="#2b7fd4" opacity="0.22"/><rect x="8" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="28" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="50" y="30" width="14" height="22" rx="1" fill="#2b7fd4" opacity="0.35"/><rect x="0" y="52" width="84" height="3" rx="1.5" fill="#b5d4f4"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#0c447c" x="42" y="66" text-anchor="middle">XPO Logistics</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="42" y="77" text-anchor="middle">Road freight · ~8 GWh</text></g>
+      <g transform="translate(516,398)"><rect x="8" y="12" width="66" height="40" rx="3" fill="#e8f5e9" stroke="#2e6e35" stroke-width="1"/><polygon points="8,12 41,0 74,12" fill="#2e6e35" opacity="0.28"/><rect x="28" y="34" width="14" height="18" rx="2" fill="#2e6e35" opacity="0.4"/><rect x="0" y="52" width="84" height="3" rx="1.5" fill="#a5d6a7"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#2e6e35" x="42" y="65" text-anchor="middle">Gerresheimer</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="42" y="76" text-anchor="middle">Glass packaging · ~6 GWh</text></g>
+      <g transform="translate(516,490)"><rect x="8" y="12" width="66" height="40" rx="3" fill="#e8f5e9" stroke="#2e6e35" stroke-width="1"/><polygon points="8,12 41,0 74,12" fill="#2e6e35" opacity="0.28"/><rect x="28" y="34" width="14" height="18" rx="2" fill="#2e6e35" opacity="0.4"/><rect x="0" y="52" width="84" height="3" rx="1.5" fill="#a5d6a7"/><text font-family="Raleway,sans-serif" font-size="11" font-weight="700" fill="#2e6e35" x="42" y="65" text-anchor="middle">Smurfit WestRock</text><text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="42" y="76" text-anchor="middle">Paper packaging · ~10 GWh</text></g>
+      <path d="M116 85 C200 85 240 248 280 258" fill="none" stroke="#e8a020" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.85"/>
+      <path d="M116 215 C200 215 242 265 280 268" fill="none" stroke="#2b7fd4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.85"/>
+      <path d="M116 363 C200 363 245 280 280 278" fill="none" stroke="#e8473f" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.85"/>
+      <path d="M116 503 C200 503 248 295 280 290" fill="none" stroke="#e8473f" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.85"/>
+      <path d="M400 250 C455 250 460 80 516 80" fill="none" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.9"/>
+      <path d="M400 258 C455 258 460 172 516 172" fill="none" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.9"/>
+      <path d="M400 265 C455 265 460 268 516 268" fill="none" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.9"/>
+      <path d="M400 272 C455 272 460 362 516 362" fill="none" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.9"/>
+      <path d="M400 279 C455 279 460 456 516 456" fill="none" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.9"/>
+      <path d="M400 286 C455 286 460 548 516 548" fill="none" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr)" opacity="0.9"/>
+      <line x1="20" y1="595" x2="42" y2="595" stroke="#e8a020" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#4a6865" x="46" y="599">Generation into eChain hub</text>
+      <line x1="230" y1="595" x2="252" y2="595" stroke="#00b5ad" stroke-width="2" stroke-dasharray="5 3"/>
+      <text font-family="Raleway,sans-serif" font-size="9" font-weight="500" fill="#006d6a" x="256" y="599">Sleeved to SC partners · HH matched · P442 NCC exempt</text>
+    </svg>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Monthly generation vs demand (GWh)</div>
+      <div class="card-sub">Irvine 45 GWh/yr solar+wind confirmed. Ware CHP + Barnard Castle estimated.</div>
+      <div class="leg"><div class="leg-item"><div class="leg-sq" style="background:#00b5ad"></div>Generation</div><div class="leg-item"><div class="leg-sq" style="background:#2b7fd4"></div>Demand</div><div class="leg-item"><div class="leg-sq" style="background:#b2e8e6"></div>Sleeved</div></div>
+      <div style="position:relative;height:200px"><canvas id="c0"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">PM match rate by month (%)</div>
+      <div class="card-sub">% of total portfolio demand met by private market generation</div>
+      <div style="position:relative;height:200px"><canvas id="c1"></canvas></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="card-title">Generation mix</div><div style="position:relative;height:140px"><canvas id="c2"></canvas></div><div class="leg" style="margin-top:8px;margin-bottom:0"><div class="leg-item"><div class="leg-sq" style="background:#e8a020"></div>Solar 40%</div><div class="leg-item"><div class="leg-sq" style="background:#2b7fd4"></div>Wind 23%</div><div class="leg-item"><div class="leg-sq" style="background:#e8473f"></div>CHP 37%</div></div></div>
+    <div class="card"><div class="card-title">Where generation goes</div><div style="position:relative;height:140px"><canvas id="c3"></canvas></div><div class="leg" style="margin-top:8px;margin-bottom:0"><div class="leg-item"><div class="leg-sq" style="background:#00b5ad"></div>Sleeved 76%</div><div class="leg-item"><div class="leg-sq" style="background:#b2e8e6"></div>Spill 9%</div><div class="leg-item"><div class="leg-sq" style="background:#008f88"></div>Self-use 15%</div></div></div>
+    <div class="card"><div class="card-title">Demand sourcing</div><div style="position:relative;height:140px"><canvas id="c4"></canvas></div><div class="leg" style="margin-top:8px;margin-bottom:0"><div class="leg-item"><div class="leg-sq" style="background:#00b5ad"></div>Private market 19%</div><div class="leg-item"><div class="leg-sq" style="background:#888"></div>Grid 81%</div></div></div>
+  </div>
+</div>
+
+<!-- TAB 2 -->
+<div class="pg" id="pg2">
+  <div class="grid2">
+    <div>
+      <div class="card"><div class="card-title">Export sites (generation)</div><div class="card-sub">Toggle to model scenarios</div><div id="gen-toggles" class="toggle-row"></div></div>
+      <div class="card"><div class="card-title">Import sites — GSK + supply chain</div><div id="dem-toggles" class="toggle-row"></div></div>
+      <div class="card">
+        <div class="card-title">Pricing (p/kWh)</div>
+        <div class="card-sub">Edit values to update results in real time</div>
+        <div class="phdr">Commodity rates</div>
+        <div class="price-row"><div class="price-label">PM rate (generator)</div><input class="pinput" id="sl-pm" type="text" inputmode="decimal" value="10.00" oninput="updateScenario()"><span class="punit">p/kWh</span></div>
+        <div class="price-row"><div class="price-label">Grid wholesale</div><input class="pinput" id="sl-grid" type="text" inputmode="decimal" value="9.50" oninput="updateScenario()"><span class="punit">p/kWh</span></div>
+        <div class="phdr"><span>Non-commodity charges <span style="font-weight:500;font-size:9px">(grid only)</span></span><span id="ncc-total-label">13.51p</span></div>
+        <div class="ncc-grid">
+          <div class="ncc-item"><div class="ncc-name">DUoS<span class="ncc-desc">Distribution use of system</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-duos" type="text" inputmode="decimal" value="3.50" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item"><div class="ncc-name">TNUoS<span class="ncc-desc">Transmission use of system</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-tnuos" type="text" inputmode="decimal" value="2.80" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item"><div class="ncc-name">BSUoS<span class="ncc-desc">Balancing services</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-bsuos" type="text" inputmode="decimal" value="1.57" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item"><div class="ncc-name">RO<span class="ncc-desc">Renewables obligation</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-ro" type="text" inputmode="decimal" value="2.20" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item exempt"><div class="ncc-name" style="color:#2e6e35">CfD<span class="ncc-desc">Contracts for difference · P442</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-cfd" type="text" inputmode="decimal" value="1.80" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item exempt"><div class="ncc-name" style="color:#2e6e35">CM<span class="ncc-desc">Capacity market levy · P442</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-cm" type="text" inputmode="decimal" value="0.80" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item"><div class="ncc-name">FiT<span class="ncc-desc">Feed-in tariff levy</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-fit" type="text" inputmode="decimal" value="0.40" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item"><div class="ncc-name">Nuclear RAB<span class="ncc-desc">Sizewell C levy</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-rab" type="text" inputmode="decimal" value="0.35" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+          <div class="ncc-item"><div class="ncc-name">ESL<span class="ncc-desc">EII support levy</span></div><div style="display:flex;align-items:center;gap:4px"><input class="ninput" id="sl-esl" type="text" inputmode="decimal" value="0.09" oninput="updateScenario()"><span class="nunit">p</span></div></div>
+        </div>
+        <div class="phdr" style="background:#e8f5e9;color:#2e6e35;border-color:#a5d6a7;margin-top:12px"><span>P442 rebate</span><span id="p442-total-label">2.60p</span></div>
+        <div style="font-size:10px;color:var(--muted);margin-bottom:10px;line-height:1.6">Auto-summed CfD + CM = <span id="p442-cfd-cm-label" style="font-weight:700;color:#2e6e35">2.60p/kWh</span></div>
+        <div class="price-row"><div class="price-label">Generator share of P442</div><input class="pinput" id="sl-p442-gen" type="text" inputmode="decimal" value="50" oninput="updateScenario()"><span class="punit">%</span></div>
+        <div class="price-row"><div class="price-label">Consumer share of P442</div><input class="pinput" id="sl-p442-con" type="text" inputmode="decimal" value="50" oninput="updateScenario()"><span class="punit">%</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Scenario results</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px">
+          <div class="smc"><div class="mc-label">Gen. revenue</div><div class="mc-val" id="sc-rev">—</div><div class="mc-sub">PM + P442 uplift</div></div>
+          <div class="smc"><div class="mc-label">Consumer cost</div><div class="mc-val" id="sc-cost">—</div><div class="mc-sub">After P442 rebate</div></div>
+          <div class="smc"><div class="mc-label">Match rate</div><div class="mc-val" id="sc-match">—</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <div class="smc"><div class="mc-label">Grid delivered rate</div><div class="mc-val" id="sc-grid-rate">—</div></div>
+          <div class="smc"><div class="mc-label">PM delivered rate</div><div class="mc-val" id="sc-pm-rate">—</div></div>
+          <div class="smc" style="border-color:#a5d6a7"><div class="mc-label">P442 total value</div><div class="mc-val" id="sc-p442-total" style="color:#2e6e35">—</div></div>
+          <div class="smc" style="border-color:#a5d6a7"><div class="mc-label">Consumer saving</div><div class="mc-val" id="sc-con-saving" style="color:#2e6e35">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><div class="card-title">Scenario: gen vs demand</div><div style="position:relative;height:175px"><canvas id="sc0"></canvas></div></div>
+      <div class="card"><div class="card-title">Scenario: match rate (%)</div><div style="position:relative;height:175px"><canvas id="sc1"></canvas></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3 -->
+<div class="pg" id="pg3">
+  <div class="sites-hdr">
+    <div id="sites-metrics" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1"></div>
+    <button class="add-btn" onclick="openModal()">+ Add site</button>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="card-title">Export sites</div><table class="site-table"><thead><tr><th>Site</th><th>Tech</th><th>Capacity</th><th>GWh/yr</th><th>Status</th></tr></thead><tbody id="tb-export"></tbody></table></div>
+    <div class="card"><div class="card-title">GSK UK manufacturing</div><table class="site-table"><thead><tr><th>Site</th><th>Function</th><th>Est. GWh</th><th>Staff</th></tr></thead><tbody id="tb-gsk"></tbody></table></div>
+  </div>
+  <div class="card"><div class="card-title">Energize CDMOs</div><table class="site-table"><thead><tr><th>Partner</th><th>Role</th><th>UK sites</th><th>Est. GWh</th><th>Status</th></tr></thead><tbody id="tb-sc"></tbody></table></div>
+  <div class="card"><div class="card-title">Customers &amp; services</div><table class="site-table"><thead><tr><th>Partner</th><th>Category</th><th>Role</th><th>UK presence</th><th>Est. GWh</th><th>Status</th></tr></thead><tbody id="tb-svc"></tbody></table></div>
+  <div class="card"><div class="card-title">Monthly generation by site (MWh)</div><div style="position:relative;height:200px"><canvas id="st0"></canvas></div></div>
+</div>
+
+<div class="overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="mbox">
+    <div class="mtitle">Add new site <button class="mclose" onclick="closeModal()">✕</button></div>
+    <div class="type-btns">
+      <button class="type-btn on" id="tb-import" onclick="setType('import')">Import (demand)</button>
+      <button class="type-btn" id="tb-export-t" onclick="setType('export')">Export (generation)</button>
+      <button class="type-btn" id="tb-service" onclick="setType('service')">Service partner</button>
+    </div>
+    <div class="mfield"><label>Site / partner name *</label><input id="m-name" placeholder="e.g. Lonza Slough"></div>
+    <div class="mfield"><label id="m-fn-label">Function / role</label><input id="m-fn" placeholder="e.g. API manufacturing"></div>
+    <div class="mgrid">
+      <div class="mfield"><label>Annual GWh *</label><input id="m-gwh" type="number" step="0.1" min="0" placeholder="e.g. 12.5"></div>
+      <div class="mfield" id="wrap-tech"><label>Technology</label><select id="m-tech"><option>Solar</option><option>Wind</option><option>CHP</option><option>Hydro</option><option>Battery</option></select></div>
+      <div class="mfield" id="wrap-cat" style="display:none"><label>Category</label><select id="m-cat"><option>Logistics / 3PL</option><option>Road Freight</option><option>Packaging</option><option>Cold Chain</option><option>Warehousing</option><option>Distribution</option><option>Other</option></select></div>
+    </div>
+    <div class="mfield" id="wrap-cap"><label>Capacity</label><input id="m-cap" placeholder="e.g. 5.0 MW"></div>
+    <div class="mfield" id="wrap-uk" style="display:none"><label>UK sites / location</label><input id="m-uk" placeholder="e.g. Swindon, Milton Keynes"></div>
+    <div class="merr" id="m-err"></div>
+    <button class="madd-btn" onclick="addSite()">Add site</button>
+  </div>
+</div>
+
+<div class="footer">Confidential — UrbanChain | SE's Energize Private Market for GSK · Prepared March 2026<br>Generation data: Farm Energy Co./GSK press releases. Demand estimated from GSK Responsible Business Report 2024.</div>
+
+<script>
+const UC='#00b5ad',UCD='#008f88',UCDD='#006d6a',UCL='#b2e8e6';
+const OR='#e8a020',BL='#2b7fd4',RD='#e8473f',GY='#888888';
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const rawSol=[1.3,1.5,2.1,2.7,3.4,3.9,3.7,3.1,2.4,1.8,1.3,1.5];
+const ss=28.4/rawSol.reduce((a,v)=>a+v,0);
+const SOL=rawSol.map(v=>+(v*ss).toFixed(2));
+const WND=[1.8,1.6,1.5,1.2,1.1,1.0,1.0,1.1,1.3,1.5,1.7,1.8];
+const CHP_M=MO.map(()=>+(26.2/12).toFixed(2));
+const GENmo=MO.map((_,i)=>+(SOL[i]+WND[i]+CHP_M[i]).toFixed(2));
+const DEMmo=[32,29,30,29,29,28,29,30,31,32,33,35];
+const SLEEVED=GENmo.map((g,i)=>+Math.min(g,DEMmo[i]).toFixed(2));
+const MATCH=GENmo.map((g,i)=>Math.round(Math.min(g/DEMmo[i],1)*100));
+Chart.defaults.font.family="'Raleway',sans-serif";Chart.defaults.font.weight='500';
+function mk(id,type,data,opts){const el=document.getElementById(id);if(!el)return null;return new Chart(el,{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},...(opts?.plugins||{})},scales:opts?.scales||{},...opts}});}
+function showTab(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',i===j));document.querySelectorAll('.pg').forEach((p,j)=>p.classList.toggle('active',i===j));}
+mk('c0','bar',{labels:MO,datasets:[{label:'Gen',data:GENmo.map(v=>Math.round(v*1000)),backgroundColor:UC+'aa',stack:'g'},{label:'Sleeved',data:SLEEVED.map(v=>Math.round(v*1000)),backgroundColor:UCL,stack:'d'},{label:'Grid',data:GENmo.map((g,i)=>Math.round(Math.max(0,DEMmo[i]-g)*1000)),backgroundColor:GY+'88',stack:'d'}]},{scales:{x:{stacked:true,ticks:{font:{size:10}}},y:{stacked:true,ticks:{font:{size:10}}}}});
+mk('c1','line',{labels:MO,datasets:[{data:MATCH,borderColor:UC,backgroundColor:UC+'33',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:UC}]},{scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}}},x:{ticks:{font:{size:10}}}}});
+mk('c2','doughnut',{labels:['Solar','Wind','CHP'],datasets:[{data:[40,23,37],backgroundColor:[OR,BL,RD],borderWidth:2,borderColor:'#fff'}]},{cutout:'62%'});
+mk('c3','doughnut',{labels:['Sleeved','Spill','Self-use'],datasets:[{data:[76,9,15],backgroundColor:[UC,UCL,UCD],borderWidth:2,borderColor:'#fff'}]},{cutout:'62%'});
+mk('c4','doughnut',{labels:['PM','Grid'],datasets:[{data:[19,81],backgroundColor:[UC,GY],borderWidth:2,borderColor:'#fff'}]},{cutout:'62%'});
+const GEN_SITES=[{id:'g1',label:'Irvine Solar (20MW)',gwh:28.4},{id:'g2',label:'Irvine Wind (8MW)',gwh:16.6},{id:'g3',label:'Ware CHP',gwh:8.0},{id:'g4',label:'Barnard Castle CHP',gwh:18.2}];
+const DEM_SITES=[{id:'d1',label:'GSK Irvine',gwh:82},{id:'d2',label:'GSK Barnard Castle',gwh:65},{id:'d3',label:'GSK Ware',gwh:48},{id:'d4',label:'GSK Montrose',gwh:38},{id:'d5',label:'GSK Worthing',gwh:28},{id:'d6',label:'GSK Ulverston',gwh:22},{id:'d7',label:'Thermo Fisher',gwh:14},{id:'d8',label:'Haleon',gwh:18},{id:'d9',label:'Lonza (UK)',gwh:12},{id:'d10',label:'Catalent (UK)',gwh:10},{id:'d11',label:'Recipharm',gwh:8},{id:'d12',label:'Vetter Pharma',gwh:9},{id:'d13',label:'Kuehne+Nagel',gwh:22},{id:'d14',label:'DHL Supply Chain',gwh:18},{id:'d15',label:'XPO Logistics',gwh:8},{id:'d16',label:'Amcor',gwh:14},{id:'d17',label:'Gerresheimer',gwh:6},{id:'d18',label:'Smurfit WestRock',gwh:10}];
+let gActive=new Set(GEN_SITES.map(s=>s.id)),dActive=new Set(DEM_SITES.map(s=>s.id));
+let extraExport=[],extraImport=[],extraSvc=[];
+function buildToggles(){
+  const gc=document.getElementById('gen-toggles'),dc=document.getElementById('dem-toggles');
+  gc.innerHTML='';dc.innerHTML='';
+  GEN_SITES.forEach(s=>{const b=document.createElement('button');b.className='tog'+(gActive.has(s.id)?' on':'');b.textContent=s.label;b.onclick=()=>{gActive.has(s.id)?gActive.delete(s.id):gActive.add(s.id);b.classList.toggle('on');updateScenario();};gc.appendChild(b);});
+  DEM_SITES.forEach(s=>{const b=document.createElement('button');b.className='tog'+(dActive.has(s.id)?' on':'');b.textContent=s.label;b.onclick=()=>{dActive.has(s.id)?dActive.delete(s.id):dActive.add(s.id);b.classList.toggle('on');updateScenario();};dc.appendChild(b);});
+}
+let scCharts={};
+function nv(id){return +(document.getElementById(id)?.value)||0;}
+function updateScenario(){
+  const pm=nv('sl-pm'),gridW=nv('sl-grid');
+  const nccKeys=['duos','tnuos','bsuos','ro','cfd','cm','fit','rab','esl'];
+  let ncc=0,cfdVal=0,cmVal=0;
+  nccKeys.forEach(k=>{const v=nv('sl-'+k);ncc+=v;if(k==='cfd')cfdVal=v;if(k==='cm')cmVal=v;});
+  ncc=+ncc.toFixed(4);
+  document.getElementById('ncc-total-label').textContent=ncc.toFixed(2)+'p/kWh';
+  const p442Rate=+(cfdVal+cmVal).toFixed(4);
+  let genPct=Math.min(100,Math.max(0,nv('sl-p442-gen')));
+  let conPct=Math.min(100,Math.max(0,nv('sl-p442-con')));
+  if(genPct+conPct>100)conPct=100-genPct;
+  document.getElementById('p442-total-label').textContent=p442Rate.toFixed(2)+'p';
+  document.getElementById('p442-cfd-cm-label').textContent=p442Rate.toFixed(2)+'p/kWh';
+  const p442GenRate=+(p442Rate*genPct/100).toFixed(4);
+  const p442ConRate=+(p442Rate*conPct/100).toFixed(4);
+  const gridFull=+(gridW+ncc).toFixed(4);
+  const tG=GEN_SITES.filter(s=>gActive.has(s.id)).reduce((a,s)=>a+s.gwh,0);
+  const tD=DEM_SITES.filter(s=>dActive.has(s.id)).reduce((a,s)=>a+s.gwh,0);
+  const sl=Math.min(tG,tD),unmatched=Math.max(0,tD-tG),mr=tD>0?Math.round(sl/tD*100):0;
+  const M=(gwh,p)=>gwh*p*10000/1e6;
+  const genRev=+(M(sl,pm+p442GenRate)).toFixed(2);
+  const conCost=+(M(sl,pm-p442ConRate)+M(unmatched,gridFull)).toFixed(2);
+  const gridTotal=+(M(tD,gridFull)).toFixed(2);
+  const conSaving=+(gridTotal-conCost).toFixed(2);
+  const p442Total=+(M(sl,p442Rate)).toFixed(2);
+  document.getElementById('sc-rev').textContent='£'+genRev+'M';
+  document.getElementById('sc-cost').textContent='£'+conCost+'M';
+  document.getElementById('sc-match').textContent=mr+'%';
+  document.getElementById('sc-grid-rate').textContent=gridFull.toFixed(2)+'p/kWh';
+  document.getElementById('sc-pm-rate').textContent=pm.toFixed(2)+'p/kWh';
+  document.getElementById('sc-p442-total').textContent='£'+p442Total+'M';
+  document.getElementById('sc-con-saving').textContent='£'+conSaving+'M';
+  const gM=MO.map(()=>Math.round(tG/12*1000)),dM=MO.map(()=>Math.round(tD/12*1000));
+  const mM=gM.map((g,i)=>dM[i]>0?Math.round(Math.min(g,dM[i])/dM[i]*100):0);
+  if(scCharts.s0){scCharts.s0.data.datasets[0].data=gM;scCharts.s0.data.datasets[1].data=dM;scCharts.s0.update();}
+  else scCharts.s0=mk('sc0','bar',{labels:MO,datasets:[{label:'Gen',data:gM,backgroundColor:UC+'99'},{label:'Dem',data:dM,backgroundColor:BL+'88'}]},{scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}});
+  if(scCharts.s1){scCharts.s1.data.datasets[0].data=mM;scCharts.s1.update();}
+  else scCharts.s1=mk('sc1','line',{labels:MO,datasets:[{data:mM,borderColor:UC,backgroundColor:UC+'33',fill:true,tension:.3,pointRadius:2}]},{scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}}},x:{ticks:{font:{size:10}}}}});
+}
+buildToggles();updateScenario();
+const techPill={Solar:'p-solar',Wind:'p-wind',CHP:'p-chp',Hydro:'p-hydro',Battery:'p-other'};
+const catPill={'Logistics / 3PL':'p-log','Road Freight':'p-wind','Packaging':'p-pkg','Cold Chain':'p-cold','Warehousing':'p-hydro','Distribution':'p-log','Other':'p-other'};
+const expSites=[{n:'GSK Irvine — Solar Farm',t:'Solar',c:'20 MW (56 acres)',g:'28.4',s:'confirmed'},{n:'GSK Irvine — Wind Turbines',t:'Wind',c:'8 MW (2× Enercon E126)',g:'16.6',s:'confirmed'},{n:'GSK Ware — CHP',t:'CHP',c:'~3–4 MW est.',g:'8.0',s:'est'},{n:'GSK Barnard Castle — CHP',t:'CHP',c:'~5–6 MW est.',g:'18.2',s:'est'}];
+const gskSites=[{n:'GSK Irvine',fn:'API Mfg — β-lactam antibiotics',g:'~82',s:'1,000+'},{n:'GSK Barnard Castle',fn:'Secondary Mfg — inhalers & sterile',g:'~65',s:'1,100'},{n:'GSK Ware',fn:'Respiratory Mfg — Ellipta inhalers',g:'~48',s:'1,200'},{n:'GSK Montrose',fn:'API Mfg — respiratory, HIV, vaccines',g:'~38',s:'450+'},{n:'GSK Worthing',fn:'API Mfg — antibiotics',g:'~28',s:'400 est.'},{n:'GSK Ulverston',fn:'Cephalosporin manufacturing',g:'~22',s:'300 est.'}];
+const scSites=[{n:'Thermo Fisher Scientific',r:'CDMO — API & drug product',uk:'Swindon, Loughborough',g:'~14',e:'PPA signed 2025'},{n:'Haleon',r:'Consumer health mfg (GSK spinoff)',uk:'Weybridge, Maidenhead',g:'~18',e:'PPA signed 2025'},{n:'Lonza',r:'CDMO — biologics & API',uk:'Slough',g:'~12',e:'Enrolled'},{n:'Catalent',r:'CDMO — fill-finish & drug product',uk:'Swindon, Milton Park',g:'~10',e:'Enrolled'},{n:'Recipharm',r:'CDMO — solid dose & injectables',uk:'UK sites',g:'~8',e:'Enrolled'},{n:'Vetter Pharma',r:'CDMO — prefilled syringes',uk:'UK operations',g:'~9',e:'Enrolled'}];
+const svcSites=[{n:'Kuehne + Nagel',cat:'Logistics / 3PL',role:'End-to-end global logistics; UK domestic road distribution',uk:'Milton Keynes, Heathrow',g:'~22',s:'confirmed'},{n:'DHL Supply Chain',cat:'Logistics / 3PL',role:'Cold chain & temperature-controlled pharma distribution',uk:'Swindon, Lutterworth',g:'~18',s:'enrolled'},{n:'XPO Logistics',cat:'Road Freight',role:'UK overland freight & last-mile delivery to wholesalers',uk:'Nationwide UK network',g:'~8',s:'enrolled'},{n:'Amcor',cat:'Packaging',role:'Flexible & rigid pharma packaging — blister packs, inhalers',uk:'Swindon, Bridgwater',g:'~14',s:'enrolled'},{n:'Gerresheimer',cat:'Packaging',role:'Glass & plastic primary packaging — vials, syringes',uk:'Tettenhall (Wolverhampton)',g:'~6',s:'enrolled'},{n:'Smurfit WestRock',cat:'Packaging',role:'Secondary & tertiary paper-based packaging — cartons',uk:'35+ UK sites',g:'~10',s:'enrolled'}];
+function renderTables(){
+  document.getElementById('sites-metrics').innerHTML=`<div class="mc"><div class="mc-label">Export sites</div><div class="mc-val">${expSites.length+extraExport.length}</div><div class="mc-sub">Generation assets</div></div><div class="mc"><div class="mc-label">Import sites</div><div class="mc-val">${gskSites.length+extraImport.length}</div><div class="mc-sub">Demand sites</div></div><div class="mc"><div class="mc-label">SC partners</div><div class="mc-val">${scSites.length}</div><div class="mc-sub">Energize CDMOs</div></div><div class="mc"><div class="mc-label">Service partners</div><div class="mc-val">${svcSites.length+extraSvc.length}</div><div class="mc-sub">Logistics & packaging</div></div>`;
+  let h='';[...expSites,...extraExport].forEach(s=>{h+=`<tr><td style="font-weight:700">${s.n}</td><td><span class="pill ${techPill[s.t]||'p-est'}">${s.t}</span></td><td>${s.c}</td><td style="font-weight:700;color:${UCDD}">${s.g}</td><td><span class="pill ${s.s==='confirmed'?'p-conf':'p-est'}">${s.s==='confirmed'?'Confirmed':'Estimated'}</span></td></tr>`;});
+  document.getElementById('tb-export').innerHTML=h;
+  h='';[...gskSites,...extraImport].forEach(s=>{h+=`<tr><td style="font-weight:700">${s.n}</td><td>${s.fn}</td><td style="font-weight:700;color:${UCDD}">${s.g}</td><td>${s.s}</td></tr>`;});
+  document.getElementById('tb-gsk').innerHTML=h;
+  h='';scSites.forEach(s=>{h+=`<tr><td style="font-weight:700">${s.n}</td><td>${s.r}</td><td>${s.uk}</td><td style="font-weight:700;color:${UCDD}">${s.g}</td><td><span class="pill ${s.e.includes('PPA')?'p-ppa':'p-en'}">${s.e}</span></td></tr>`;});
+  document.getElementById('tb-sc').innerHTML=h;
+  h='';[...svcSites,...extraSvc].forEach(s=>{h+=`<tr><td style="font-weight:700">${s.n}</td><td><span class="pill ${catPill[s.cat]||'p-other'}">${s.cat}</span></td><td>${s.role}</td><td>${s.uk}</td><td style="font-weight:700;color:${UCDD}">${s.g}</td><td><span class="pill ${s.s==='confirmed'?'p-conf':'p-en'}">${s.s==='confirmed'?'Confirmed':'Enrolled'}</span></td></tr>`;});
+  document.getElementById('tb-svc').innerHTML=h;
+}
+renderTables();
+mk('st0','bar',{labels:MO,datasets:[{label:'Irvine Solar',data:SOL.map(v=>Math.round(v*1000)),backgroundColor:OR+'cc',stack:'s'},{label:'Irvine Wind',data:WND.map(v=>Math.round(v*1000)),backgroundColor:BL+'cc',stack:'s'},{label:'Ware CHP',data:CHP_M.map(v=>Math.round(v*8/26.2*1000)),backgroundColor:RD+'99',stack:'s'},{label:'BC CHP',data:CHP_M.map(v=>Math.round(v*18.2/26.2*1000)),backgroundColor:RD+'55',stack:'s'}]},{scales:{x:{stacked:true,ticks:{font:{size:10}}},y:{stacked:true,ticks:{font:{size:10}}}}});
+let modalType='import';
+function openModal(){document.getElementById('modal-overlay').style.display='flex';}
+function closeModal(){document.getElementById('modal-overlay').style.display='none';['m-name','m-fn','m-gwh','m-cap','m-uk'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('m-err').style.display='none';}
+function handleOverlayClick(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+function setType(t){
+  modalType=t;
+  ['import','export','service'].forEach(type=>{const b=document.getElementById('tb-'+(type==='export'?'export-t':type));if(b)b.classList.toggle('on',type===t);});
+  document.getElementById('wrap-tech').style.display=t==='export'?'block':'none';
+  document.getElementById('wrap-cap').style.display=t==='export'?'block':'none';
+  document.getElementById('wrap-cat').style.display=t==='service'?'block':'none';
+  document.getElementById('wrap-uk').style.display=t==='service'?'block':'none';
+  document.getElementById('m-fn-label').textContent=t==='service'?'Role / scope':'Function / role';
+}
+function addSite(){
+  const name=document.getElementById('m-name').value.trim();
+  const fn=document.getElementById('m-fn').value.trim();
+  const gwh=parseFloat(document.getElementById('m-gwh').value);
+  const err=document.getElementById('m-err');
+  if(!name||isNaN(gwh)||gwh<=0){err.textContent='Please enter a site name and valid GWh figure.';err.style.display='block';return;}
+  err.style.display='none';
+  const id='custom-'+Date.now();
+  if(modalType==='export'){
+    const tech=document.getElementById('m-tech').value,cap=document.getElementById('m-cap').value.trim();
+    extraExport.push({n:name,t:tech,c:cap||'—',g:gwh.toFixed(1),s:'est'});
+    GEN_SITES.push({id,label:name,gwh});gActive.add(id);
+  } else if(modalType==='service'){
+    const cat=document.getElementById('m-cat').value,uk=document.getElementById('m-uk').value.trim()||'—';
+    extraSvc.push({n:name,cat,role:fn||'—',uk,g:'~'+gwh.toFixed(1),s:'enrolled'});
+    DEM_SITES.push({id,label:name+' ('+cat+')',gwh});dActive.add(id);
+  } else {
+    extraImport.push({n:name,fn:fn||'—',g:'~'+gwh.toFixed(1),s:'—'});
+    DEM_SITES.push({id,label:name,gwh});dActive.add(id);
+  }
+  buildToggles();updateScenario();renderTables();closeModal();
+}
+</script>
+</body>
+</html>
